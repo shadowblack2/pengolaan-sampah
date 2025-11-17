@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hello World">
+    <meta name="theme-color" content="black"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="msapplication-TileImage" content="assets/img/trash_green.png">
+    <meta name="apple-mobile-web-app-title" content="RTP">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="assets/img/gift.png">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="sweetalert/dist/sweetalert2.css">
+    <link rel="stylesheet" href="./src/css/all.css">
+    <script src="sweetalert/dist/sweetalert2.all.js"></script>
+    <script>
+        $(window).scroll(function() {
+            var scroll = $(window).scrollTop();
+            if (scroll < 51) {
+                $(".box-bottom").attr('class','box-bottom')
+            }
+            if(scroll > 51){
+                // $(".box-bottom").attr('class','box-bottom fixed-top')
+                $('.box-bottom').fadeIn(100, function(){
+                    $(this).addClass('fixed-top')
+                })
+            }
+        });
+    </script>
+    <title>Example</title>
+</head>
+<body>
+    <header>
+        <div class="box-bottom">
+            <a href="#" class="icon-back"><img src="./assets/icon/icon-back.png" class="icon"><h4 class="title">Organik Basah</h4></a>
+        </div>
+    </header>
+    <div class="container-fluid mt-2">
+        <div class="jumbotron pt-0">
+            <div class="row pb-3">
+                <div class="links">
+                    <a href="index.html" class="link1">Home</a>
+                    > <a href="" class="link2">Organik Basah</a>
+                    > Read
+                </div>
+            </div>
+            <div class="row">
+                <div class="image">
+                    <img src="./assets/img/sampah-daun.jpg" alt="sampah daun" class="img-fluid">
+                </div>
+                <div class="source">
+                    <p class="text-center">Source: sampah daun made with 💖</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="judul">
+                    <h1>Organik Basah</h1>
+                </div>
+            </div>
+            <div class="row">
+                <p>Sampah yang memiliki kandungan air yang cukup tinggi. Contohnya seperti : kulit buah dan kulit sayuran atau dedaunan. Limbah Organik Basah yang dapat dijadikan karya kerajinan adalah seperti kulit jagung, kulit bawang, kulit buah atau biji-bijian, jerami dan sebagainya.</p>
+                <img src="./assets/img/kulit-apple.jpg" alt="kulit apel" class="img-fluid">
+                <div class="source">
+                    <p class="text-center">Source: kulit buah made with 💖</p>
+                </div>
+                <p>Pengolahan limbah organik basah ini tentu dapat dilakukan dengan cara pengeringan dengan menggunakan sinar matahari secara langsung ini hingga kadar air yang ada dalam limbah organik habis. Bahan yang telah kering merupakan salah satu bahan baku yang nantinya akan dan dapat dibuat berbagai macam kerajinan. Proses bahan baku menjadi bahan yang siap pakai ini ditentukan oleh si pengrajin.</p>
+            </div>
+        </div>
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+<script src="./src/js/getUrlParam.js"></script>
+<script src="./src/js/ex.js" defer></script>
+</body>
+</html>

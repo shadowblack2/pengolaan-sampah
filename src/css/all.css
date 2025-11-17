@@ -1,0 +1,177 @@
+/* tulisan = #d1d1d1 */
+a.links{
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+.green{
+    height: 40px;
+    width: 100%;
+    background-color: #078117;
+    color: white;
+    position: fixed;
+    top: 0;
+    z-index: 99;
+}
+.green2{
+    background-color: #078117;
+    width: 100%;
+    font-size: x-large;
+    text-align: justify;
+}
+.green3{
+    background-color: #22b52f;
+    height: 30px;
+    width: 150px;
+    font-size: large;
+    text-align: center;
+}
+.green4{
+    background-color: #006d0f;
+    height: 150px;
+    width: 100% ;
+    font-size: medium;
+}
+.container{
+    font-size: larger;
+    position: absolute;
+    top: 100px;
+}
+h5 {
+    font-weight: bold;
+    font-size: larger;
+}
+.text-custom{
+    color:white;
+}
+.radius_green{
+    background-color:#22b52f;
+    border-radius: 7px 7px 0 0;
+}
+.box-radius-yellow{
+    background-color:#facd05;
+    border-radius: 0px 0px 7px 7px;
+}
+.nav-radius-yellow{
+    background-color:#ffc526;
+    border-radius: 7px 7px 0 0;
+}
+.navv-radius-red{
+    background-color: #ff1f17;
+    border-radius: 0 0 7px 7px;
+}
+.nav-radius-red{
+    background-color: #ff1f17;
+    border-radius: 7px 7px 0 0;
+}
+.nav-radius-green{
+    background-color:#22b52f;
+    border-radius: 0 0 7px 7px;
+}
+.box-radius-green{
+    background-color:#28a870;
+    border-radius: 7px 7px 7px 7px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.5), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+.box-green{
+    background-color: #078117;
+    border-radius: 7px 7px 7px 7px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.5), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+.box-radius-blue{
+    background-color:#12a8ff;
+    border-radius: 7px 7px 7px 7px;
+    /* box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.5), 0 6px 20px 0 rgba(0, 0, 0, 0.19); */
+}
+.box-bottom{
+    background-color:#22b52f;
+    border-radius: 0px 0px 7px 7px;
+}
+.mapboxgl-popup {
+    max-width: 200px;
+}
+
+.mapboxgl-popup-content {
+    text-align: center;
+    font-family: 'Open Sans', sans-serif;
+}
+.cover{
+    background-color:#28a870;
+    border-radius: 7px 7px 7px 7px;
+    margin-left: 2px;
+    margin-right: 2px;
+}
+.bg-green{
+    background-color:#22b52f;
+}
+.bg-blue{
+    background-color: #12a8ff;
+}
+.box-radius-red{
+    background-color: #db2923;
+    border-radius: 7px 7px 7px 7px;
+}
+.card-img-top {
+    object-fit: cover;
+    object-position: left;
+    border-radius: 5px;
+    height: 100%;
+}
+.col-7{
+    padding-left:10px;
+}
+.col-5{
+    padding: 0px;
+}
+.rows-right{
+    right: 15px;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+.radius_yellow{
+    background-color: #fbda71;
+    border-radius: 7px 7px 7px 7px;
+}
+.radius_red{
+    background-color: #f73528;
+    border-radius: 7px 7px 7px 7px;
+}
+.radius_blue{
+    background-color: #12a8ff;
+    border-radius: 7px 7px 7px 7px;
+}
+.c{
+    right: 10px;
+    width: 7em;
+    border-radius: 7px 7px 7px 7px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.4), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    text-align: center;
+}
+/* Then style the iframe to fit in the container div with full height and width */
+.responsive-iframe {
+    position: relative;
+    /* top: 0; */
+    /* left: ; */
+    /* bottom: 0; */
+    /* right: 0; */
+    width: 20.7em;
+    height: 550px;
+}
+a.icon-back{
+    text-decoration: none;
+    color: black;
+}
+img.icon{
+    vertical-align: left;
+    width: 20px;
+}
+.title{
+    text-align: center;
+    display: inline-block;
+    vertical-align: middle;
+}
+#test {
+    width:10px;
+    height:10px;
+    /* margin-top:150px; */
+  }

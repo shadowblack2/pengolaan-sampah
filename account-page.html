@@ -4,55 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="./src/js/all.js"></script>
+    <script src="./src/js/all.js" defer></script>
+    <script src="./src/js/ac.js" defer></script>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="sweetalert/dist/sweetalert2.css">
     <script src="sweetalert/dist/sweetalert2.all.js"></script>
-    <link rel="stylesheet" href="./all.css">
+    <link rel="stylesheet" href="./src/css/all.css">
     <title>Account Page</title>
-    <script>
-        $(document).ready(()=>{
-            $("#all").hide()
-            $.ajax({
-                type:"GET",
-                url:"https://rtp-v1.glitch.me/list?email="+window.localStorage.getItem('email'),
-                success:(res)=>{
-                    if(res == null){
-                        $("#load").hide()
-                        $("#all").show()
-                        $("#all").html("<img src='./assets/img/recycle-sign.svg' class='mx-auto pt-5 text-center' style='width:300px;height:300px'>"
-                        +"<h3 class='text-center' style='color:black'>"
-                        +"<a href='login.html'>Login&nbsp;</a>dulu ya&nbsp;atau&nbsp;"
-                        +"<a href='register.html'>Register</a>&nbsp;OKAY :)</h3>"
-                        )
-                    }else{
-                        $("#load").hide()
-                        $("#all").show()
-                        $(".poin p").append(res.poin)
-                        $("#name").append(res.username)
-                        $("#rtp").append(res.id)
-                        $("#email").append(res.email)
-                        $("#telp").append(res.telephone)
-                    }
-                },
-                error:()=>{
-                    console.log("error")
-                },
-            })
-        })
-    </script>
 </head>
 <body>
-<div class="green text-center text-white">
+<div class="box-bottom text-center text-white">
     <h2>ACCOUNT</h2>
 </div>
 
-<div class="container-fluid text-white pt-4">
-    <!-- <img id='load' src='./assets/img/loading.gif' width:300px /> -->
+<div class="container-fluid text-white pt-4 hei">
+    <div id="load"></div>
     <div id="all">
         <div class="row mt-4">
-            <div class="col-5 green3 poin">
-                <p> POINT : </p>
+            <div class="col-5 green3">
+                <p id="poin"> POINT : </p>
             </div>
             <div class="col-5 ml-auto mr-3">
                 <button id="reedem" class="green3 text-white">REEDEM</button>
@@ -62,7 +32,7 @@
             <div class="col-xs-12 green2">
                 <p id="name">Name : </p>
                 <p id="rtp">ID : </p>
-                <p id="email">E-mail : </p>
+                <p id="email">Email : </p>
                 <p id="telp">Telp  : </p>
             </div>
         </div>
@@ -76,15 +46,15 @@
         </div>
     </div>
 </div>
-<nav class="navbar navbar-expand-sm navbar-light radius_green fixed-bottom" style="background-color: #078117;">
+<nav class="navbar navbar-expand-sm navbar-light radius_green fixed-bottom">
     <div class="row w-100 ml-auto">
-        <!-- <div class="col-4"> -->
-            <!-- <a href="#"><img src="./assets/img/gift.svg" style="width: 50px; height: 50px;" alt="image"></a> -->
-        <!-- </div> -->
-        <div class="col-6">
+        <div class="col-4">
+            <a href="prize-page.html"><img src="./assets/img/gift.svg" style="width: 50px; height: 50px;" alt="image"></a>
+        </div>
+        <div class="col-4">
             <a href="index.html"><img src="./assets/img/home.svg" style="width: 50px; height: 50px;" alt="image"></a>
         </div>
-        <div class="col-6">
+        <div class="col-4">
             <a href="account-page.html"><img src="./assets/img/person.svg" style="width: 50px; height: 50px;" alt="image"></a>
         </div>
     </div>

@@ -5,7 +5,7 @@ body {
   height: 100%;
 }
 
-body {
+.cover-register {
   display: -ms-flexbox;
   display: -webkit-box;
   display: flex;
@@ -17,11 +17,26 @@ body {
   justify-content: center;
   padding-top: 40px;
   padding-bottom: 40px;
-  background: url(./assets/img/Splash-Screen.jpg);
+  background: #2cb67a;
   background-size: 220px;
   font-size: larger;
 }
-
+.cover{
+  display: -ms-flexbox;
+  display: -webkit-box;
+  display: flex;
+  -ms-flex-align: center;
+  -ms-flex-pack: center;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  background: #4895d4;
+  background-size: 220px;
+  font-size: larger;
+}
 .form-signin {
   width: 100%;
   max-width: 350px;
@@ -50,4 +65,10 @@ body {
   margin-bottom: 10px;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
+}
+#signup{
+  background-color:#0072b1;color: white;
+}
+#login{
+  background-color:#2cb67a;color: white;
 }

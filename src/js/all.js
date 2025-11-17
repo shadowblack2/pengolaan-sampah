@@ -4,6 +4,7 @@ function alert_info(title, isi,link) {
         icon: "info",
         title: "<strong>" + title + "</strong>",
         html: isi,
+        confirmButtonColor: '#22b52f',
         showCancelButton: true,
     }).then((result) => {
         if (result.value) {
@@ -11,21 +12,42 @@ function alert_info(title, isi,link) {
         }
     });
 }
-
-function prize_info(title,isi){
+function makeCode(username,namaBarang){
+    if($("canvas").length == 0){
+        // console.log("canvas")
+        new QRCode(document.getElementById("qrcode"),{
+            text: `Nama : ${username} <br>Email : ${localStorage.getItem('email')} <br>Nama Barang: ${namaBarang}`,
+            logo: "logo.jpg",
+            logoBackgroundColor: '#ffffff',
+            logoBackgroundTransparent:false
+        })
+    }else if($("canvas").length == 1){
+        // console.log("empty")
+        $("#qrcode").empty()
+        new QRCode(document.getElementById("qrcode"),{
+            text: `Nama : ${username} <br>Email : ${localStorage.getItem('email')} <br>Nama Barang: ${namaBarang}`,
+            logo: "logo.jpg",
+            logoBackgroundColor: '#ffffff',
+            logoBackgroundTransparent:false
+        })
+    }
+}
+function prize_info(title,isi,namaBarang,username){
     Swal.fire({
         allowOutsideClick:false,
         icon:"info",
         title:"<strong>"+ title +"</strong>",
         html:isi,
+        confirmButtonColor: '#22b52f',
         showCancelButton:true,
     }).then((result)=>{
         if(result.value){
             var settings = {
-                "url": "https://rtp-v1.glitch.me/prize",
+                "url": "https://free-guiltless-avatar.glitch.me/prize/",
                 "method": "POST",
                 "timeout": 0,
                 "headers": {
+                    "Access-Control-Allow-Origin": "*",
                     "Content-Type": "application/json"
                 },
                 "data": JSON.stringify({"poin":10,"email":localStorage.getItem('email')}),
@@ -34,9 +56,10 @@ function prize_info(title,isi){
                 if(response == "Email tidak ada"){
                     alert_info('Email tidak ada',`${response}`,'account-page.html')
                 }else if(response == "Point kamu kurang"){
-                    alert_info('Point Kurang',`${response}`,'prize-page.html')
+                    alert_info('Point Kurang',`${response}.<br>Ayo buang sampah lagi untuk mendapatkan point yang banyak`,'prize-page.html')
                 }else{
-                    alert_succes('Berhasil','','prize-page.html')
+                    makeSuccess('Berhasil')
+                    makeCode(username,namaBarang)
                 }
             });
             // alert_succes('Yeay, kamu berhasil menukarkan barang ini','kamu bisa mengambilnya di bank sampah terdekat','prize-page.html')
@@ -50,6 +73,7 @@ function alert_danger(title,isi,link){
         icon: "error",
         title: "<strong>" + title + "</strong>",
         html: isi,
+        confirmButtonColor: '#22b52f',
         // showCancelButton: true,
     }).then((result) => {
         if (result.value) {
@@ -57,12 +81,23 @@ function alert_danger(title,isi,link){
         }
     });
 }
+function makeSuccess(title){
+    Swal.fire({
+        allowOutsideClick: false,
+        icon: "success",
+        title: "<strong>" + title + "</strong>",
+        confirmButtonColor: '#22b52f',
+        // html: isi,
+        // showCancelButton: true,
+    })
+}
 
 function alert_succes(title,isi,link){
     Swal.fire({
         allowOutsideClick: false,
         icon: "success",
         title: "<strong>" + title + "</strong>",
+        confirmButtonColor: '#22b52f',
         html: isi,
         // showCancelButton: true,
     }).then((result) => {
@@ -82,32 +117,40 @@ function textInput(){
         },
         showCancelButton:true,
         confirmButtonText:'OK',
+        confirmButtonColor: '#22b52f',
     }).then((result)=>{
-        $.ajax({
-            type:"POST",
-            url:"https://rtp-v1.glitch.me/getPoint",
-            dataType:"JSON",
-            headers:{
-                "Access-Control-Allow-Origin": "*",
-                "Content-Type": "application/json"
-            },
-            data:JSON.stringify({
-                email: user,
-                token:result.value
-            }),
-            success:(res)=>{
-                // var poin = user[poin] = res
-                // localStorage.add('user',JSON.stringify(poin))
-                if(res == "limits"){
-                    alert_danger(`${res}`,'Token limit','account-page.html')
-                }else{
-                    alert_succes('Berhasil',`Total poin bertambah :${res}`,'account-page.html')
+        // console.log(result)
+        if(result.value){
+            $.ajax({
+                type:"POST",
+                url:"https://free-guiltless-avatar.glitch.me/getPoint",
+                dataType:"JSON",
+                headers:{
+                    "Access-Control-Allow-Origin": "*",
+                    "Content-Type": "application/json"
+                },
+                data:JSON.stringify({
+                    email: user,
+                    token:result.value
+                }),
+                success:(res)=>{
+                    // var poin = user[poin] = res
+                    // localStorage.add('user',JSON.stringify(poin))
+                    if(res == "limits"){
+                        alert_danger(`${res}`,'Token limit','account-page.html')
+                    }
+                    else if(res == "Gagal menambah koin"){
+                        alert_danger(`${res}`,'Gagal','account-page.html')
+                    }
+                    else{
+                        alert_succes('Berhasil',`Total poin bertambah :${res}`,'account-page.html')
+                    }
+                },
+                error:(res)=>{
+                    console.log(res)
                 }
-            },
-            error:(res)=>{
-                console.log(res)
-            }
-        })
+            })
+        }
     })
 }
 
@@ -117,7 +160,7 @@ $(document).ready(function(){
         var password = $("#password").val()
         $.ajax({
             type:"POST",
-            url:"https://rtp-v1.glitch.me/login",
+            url:"https://free-guiltless-avatar.glitch.me/login",
             headers:{
                 "Access-Control-Allow-Origin": "*",
                 "Content-Type": "application/json"
@@ -159,7 +202,7 @@ $(document).ready(function(){
         $.ajax({
             type:"POST",
             // dataType:"JSON",
-            url:"https://rtp-v1.glitch.me/register",
+            url:"https://free-guiltless-avatar.glitch.me/register",
             data:JSON.stringify(data),
             headers:{
                 "Access-Control-Allow-Origin": "*",
@@ -178,4 +221,10 @@ $(document).ready(function(){
     $("#reedem").click(()=>{
         textInput()
     })
+    $(".buang").click(()=>{
+        window.location.href="question_page.html"
+    })
+        // console.log(user)
+    // function indexx(){
+    // }
 })

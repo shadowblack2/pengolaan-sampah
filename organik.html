@@ -4,63 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Hello World">
+    <meta name="theme-color" content="black"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="msapplication-TileImage" content="assets/img/trash_green.png">
+    <meta name="apple-mobile-web-app-title" content="RTP">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="assets/img/gift.png">
+    <link rel="manifest" href="manifest.json" crossorigin="anonymous">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script>
+        $(window).scroll(function() {
+            var scroll = $(window).scrollTop();
+            if (scroll > 51) {
+                $(".navbar").fadeOut(500);
+            }
+            if(scroll < 40){
+                $(".navbar").fadeIn(500);
+            }
+        });
+    </script>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./src/css/all.css">
     <title>Organik</title>
 </head>
 
-<body style="margin: 0px">
-    <div class="nav-bar">
-        <!-- <nav class="navbar navbar-light green"> -->
-        <h1 class="radius_green">Organik</h1>
+<body>
+    <header>
+        <!-- <nav class="navbar navbar-light green">padding: 0; padding-top: 66px; -->
+            <h1 class="nav-radius-green text-center text-white">ORGANIK</h1>
         <!-- </nav> -->
-    </div c>
-    <div class="container-fluid mb-3 pb-5" style="padding: 0; padding-top: 66px;">
-        <div class="row organik1">
-            <p>Sampah organik adalah barang yang di anggap sudah tidak terpakai dan di buang
-                oleh pemilik/pemakai sebelumnya, tetapi masih bisa dipakai kalau dikelola dengan prosedur yang benar.
-            </p>
-        </div>
-        <div class="wrn d-flex" style="margin-top: 10px;">
-            <div class="image-holder" style="width: 130px">
-                <img src="./assets/sampah-daun (1).svg" alt="" style="max-width: 100%; height: 120px;">
-            </div>
-            <div class="desc" style="width: 100%;">
-                <h3>Sampah Daun</h3>
-                <p>Sampah daun adalah sampah yang di hasilkan oleh daun-daun...</p>
-            </div>
-        </div>
-        <div class="wrn d-flex" style="margin-top: 10px;">
-            <div class="image-holder" style="width: 130px">
-                <img src="./assets/sampah-telur.svg" alt="" style="max-width: 100%; height: 120px;">
-            </div>
-            <div class="desc" style="width: 100%;">
-                <h3>Sampah Telur</h3>
-                <p>Sampah kulit telur adalah sampah yang di hasilkan oleh...</p>
-            </div>
-        </div>
-        <div class="wrn d-flex" style="margin-top: 10px;">
-            <div class="image-holder" style="width: 130px">
-                <img src="./assets/sampah-sisa-makanan.svg" alt="" style="max-width: 100%; height: 120px;">
-            </div>
-            <div class="desc" style="width: 100%;">
-                <h3>Sampah Sisa Makanan</h3>
-                <p>Sampah sisa makanan adalah sampah yang dihasilkan oleh...</p>
-            </div>
-        </div>
-        <div class="wrn d-flex" style="margin-top: 10px;">
-            <div class="image-holder" style="width: 130px">
-                <img src="./assets/sampah-kayu.svg" alt="" style="max-width: 100%; height: 120px;">
-            </div>
-            <div class="desc" style="width: 100%;">
-                <h3>Sampah kayu</h3>
-                <p>Sampah kayu adalah sampah yang di hasilkan oleh pohon...</p>
-            </div>
-        </div>
-    </div>
-    
-    <nav class="navbar navbar-expand-sm navbar-light radius_green fixed-bottom" style="background-color: black; width: 100%;">
+    </header>
+    <nav class="navbar navbar-expand-sm navbar-light radius_green fixed-bottom">
         <div class="row w-100 ml-auto">
             <div class="col-4">
                 <a href="prize-page.html"><img src="./assets/img/gift.svg" style="width: 50px; height: 50px;" alt="image"></a>
@@ -73,7 +49,101 @@
             </div>
         </div>
     </nav>
-</div>
+    <div class="container-fluid text-white mb-2">
+        <div class="box-radius-green">
+            <div class="show">
+                <p class="text-center">sampah yang berasal dari sisa-sisa barang yang tidak terpakai yang sebelumnya berasal dari organisme hidup. Karena berasal dari organisme, sampah ini lebih mudah terurai daripada jenis sampah anorganik.
+                </p>
+            </div>
+        </div>
+        <a href="example.html?tipe=organik-basah" style="text-decoration: none; color: white;">
+            <div class="row card cover mt-2">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-5">
+                            <img src="./assets/img/sampah-daun.jpg" alt="sampah daun" class="card-img-top img-fluid">
+                        </div>
+                        <div class="col-7">
+                            <h4 class="card-title">Organik Basah</h4>
+                            <p class="card-text">Sampah daun adalah sampah yang di hasilkan oleh daun-daun...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="example.html?tipe=organik-kering" style="text-decoration: none; color: white;">
+            <div class="row card cover mt-2">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-5">
+                            <img src="./assets/img/sampah-telur.jpg" alt="sampah daun" class="card-img-top">
+                        </div>
+                        <div class="col-7">
+                            <h4 class="card-title">Organik Kering</h4>
+                            <p class="card-text">Sampah daun adalah sampah yang di hasilkan oleh daun-daun...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <!-- <a href="detail_page.html?title=sampah-daun&tipe=organik" style="text-decoration: none; color: white;">
+        <div class="row card cover mt-2">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <img src="./assets/img/sampah-daun.jpg" alt="sampah daun" class="card-img-top">
+                    </div>
+                    <div class="col-7">
+                        <h3 class="card-title">Sampah Daun</h3>
+                        <p class="card-text">Sampah daun adalah sampah yang di hasilkan oleh daun-daun...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </a>
+        <div class="row card cover mt-2">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <img src="./assets/img/sampah-telur.jpg" alt="sampah telur" class="card-img-top">
+                    </div>
+                    <div class="col-7">
+                        <h3 class="card-title mt-2">Sampah Telur</h3>
+                        <p class="card-text">Sampah kulit telur adalah sampah yang di hasilkan oleh...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row card cover mt-2">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <img src="./assets/img/sampah-sisa-makanan.jpg" alt="sampah sisa makanan" class="card-img-top">
+                    </div>
+                    <div class="col-7">
+                        <h3 class="card-title mt-2">Sisa Makanan</h3>
+                        <p class="card-text">Sampah sisa makanan adalah sampah yang dihasilkan oleh...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row card cover mt-2">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <img src="./assets/img/sampah-kayu.jpg" alt="sampah kayu" class="card-img-top">
+                    </div>
+                    <div class="col-7">
+                        <h3 class="card-title mt-2">Sampah Kayu</h3>
+                        <p class="card-text">Sampah kayu adalah sampah yang di hasilkan oleh pohon...</p>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+<script src="./src/js/klasifikasi.js" defer></script>
 </body>
 
 </html>

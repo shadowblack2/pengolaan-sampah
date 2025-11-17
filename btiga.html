@@ -5,73 +5,104 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script>
+        $(window).scroll(function() {
+            var scroll = $(window).scrollTop();
+            if (scroll > 51) {
+                $(".navbar").fadeOut(500);
+            }
+            if(scroll < 40){
+                $(".navbar").fadeIn(500);
+            }
+        });
+    </script>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="btiga.css">
+    <!-- <link rel="stylesheet" href="./src/css/btiga.css"> -->
+    <link rel="stylesheet" href="./src/css/all.css">
     <title>B3</title>
 </head>
 
-<body style="margin: 0px">
-    <div class="nav-bar">
-        <!-- <nav class="navbar navbar-light green"> -->
-        <h1 class="radius_green">B3</h1>
-        <!-- </nav> -->
-    </div c>
-    <div class="container-fluid mb-3 pb-5" style="padding: 0; padding-top: 66px;">
-        <div class="row organik1">
-            <p>Sampah B3 adalah setiap limbah yang mengandung bahan berbahaya dan atau beracun yang karena sifat atau konsentrasinya dan atau jumlahnya, baik secara langsung maupun tidak langsung dapat merusak.
-            </p>
-        </div>
-        <div class="wrn d-flex" style="margin-top: 10px;">
-            <div class="image-holder" style="width: 130px">
-                <img src="./assets/sampah-detergen.svg" alt="" style="max-width: 100%; height: 120px;">
-            </div>
-            <div class="desc" style="width: 100%;">
-                <h3>Sampah Detergen</h3>
-                <p>Sampah detergen adalah sampah yang di hasilkan oleh bahan...</p>
+<body>
+    <header>
+        <h1 class="navv-radius-red text-white text-center">B 3</h1>
+    </header>
+    <div class="container-fluid text-white mb-2">
+        <div class="box-radius-red">
+            <div class="show">
+                <p>Sampah B3 adalah setiap limbah yang mengandung bahan berbahaya dan atau beracun yang karena sifat atau konsentrasinya dan atau jumlahnya, baik secara langsung maupun tidak langsung dapat merusak.
+                </p>
             </div>
         </div>
-        <div class="wrn d-flex" style="margin-top: 10px;">
-            <div class="image-holder" style="width: 130px">
-                <img src="./assets/limbah-pabrik.svg" alt="" style="max-width: 100%; height: 120px;">
-            </div>
-            <div class="desc" style="width: 100%;">
-                <h3>Limbah Pabrik</h3>
-                <p>Limbah pabrik adalah limbah yang di hasilkan oleh pabrik...</p>
-            </div>
-        </div>
-        <div class="wrn d-flex" style="margin-top: 10px;">
-            <div class="image-holder" style="width: 130px">
-                <img src="./assets/sampah-batu-baterai.svg" alt="" style="max-width: 100%; height: 137px;">
-            </div>
-            <div class="desc" style="width: 100%;">
-                <h3>Sampah Batu baterai</h3>
-                <p>Sampah batu baterai adalah sampah yang dihasilkan oleh...</p>
+        <div class="row card radius_red mt-2">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <img src="./assets/img/sampah-detergen.jpg" alt="sampah detergen" class="card-img-top">
+                    </div>
+                    <div class="col-7">
+                        <h3 class="card-title">Sampah Detergen</h3>
+                        <p class="card-text">Sampah detergen adalah sampah yang di hasilkan oleh bahan...</p>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="wrn d-flex" style="margin-top: 10px;">
-            <div class="image-holder" style="width: 130px">
-                <img src="./assets/limbah-bahan-kimia.svg" alt="" style="max-width: 100%; height: 120px;">
-            </div>
-            <div class="desc" style="width: 100%;">
-                <h3>Limbah Bahan Kimia</h3>
-                <p>limbah bahan kimia adalah Limbah yang di hasilkan oleh bahan...</p>
+        <div class="row card radius_red mt-2">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <img src="./assets/img/limbah-pabrik.jpg" alt="limbah pabrik" class="card-img-top">
+                    </div>
+                    <div class="col-7">
+                        <h3 class="card-title">Limbah Pabrik</h3>
+                        <p class="card-text">Limbah pabrik adalah limbah yang di hasilkan oleh pabrik...</p>
+                    </div>
+                </div>
             </div>
         </div>
+        <div class="row card radius_red mt-2">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <img src="./assets/img/sampah-batu-baterai.jpg" alt="battery" class="card-img-top">
+                    </div>
+                    <div class="col-7">
+                        <h3 class="card-title">battery</h3>
+                        <p class="card-text">Sampah batu baterai adalah sampah yang dihasilkan oleh...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row card radius_red mt-2">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-5">
+                        <img src="./assets/img/limbah-bahan-kimia.jpg" alt="bahan kimia" class="card-img-top">
+                    </div>
+                    <div class="col-7">
+                        <h3 class="card-title">Limbah Bahan Kimia</h3>
+                        <p class="card-text">limbah bahan kimia adalah Limbah yang di hasilkan oleh bahan...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-sm navbar-light nav-radius-red fixed-bottom">
+            <div class="row w-100 ml-auto">
+                <div class="col-4">
+                    <a href="prize-page.html"><img src="./assets/img/gift.svg" style="width: 50px; height: 50px;" alt="image"></a>
+                </div>
+                <div class="col-4">
+                    <a href="index.html"><img src="./assets/img/home.svg" style="width: 50px; height: 50px;" alt="image"></a>
+                </div>
+                <div class="col-4">
+                    <a href="account-page.html"><img src="./assets/img/person.svg" style="width: 50px; height: 50px;" alt="image"></a>
+                </div>
+            </div>
+        </nav>
     </div>
-    
-    <nav class="navbar navbar-expand-sm navbar-light radius_green fixed-bottom" style="background-color: black; width: 100%;">
-        <div class="row w-100 ml-auto">
-            <div class="col-4">
-                <a href="prize-page.html"><img src="./assets/img/gift.svg" style="width: 50px; height: 50px;" alt="image"></a>
-            </div>
-            <div class="col-4">
-                <a href="index.html"><img src="./assets/img/home.svg" style="width: 50px; height: 50px;" alt="image"></a>
-            </div>
-            <div class="col-4">
-                <a href="account-page.html"><img src="./assets/img/person.svg" style="width: 50px; height: 50px;" alt="image"></a>
-            </div>
-        </div>
-    </nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+<script src="./src/js/klasifikasi.js" defer></script>
 </body>
 
 </html>
